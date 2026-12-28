@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quiz de perfumaria de nicho</title>
+<meta name="claude:search" content="Quiz e formulário de treinamento sobre perfumaria de nicho, em português do Brasil. Traz um vídeo curto, um treino com quatro rodadas (mito ou verdade, casas, ordem da venda e atendimento) e 15 perguntas para responder e enviar. Visual preto, branco e rosa, com um frasco de perfume que enche a cada acerto. Também: trivia, formulário, questionário para equipe de vendas.">
+<style>
+:root{color-scheme:light;--branco:#fff;--rosa:#fee;--preto:#000;--grafite:#444;--cinza-medio:#777;--cinza-claro:#999;--espaco-1:4px;--espaco-2:8px;--espaco-3:12px;--espaco-4:16px;--espaco-6:24px;--raio-1:2px;--raio-2:4px;--raio-3:8px;--raio-4:16px;--font-sans:sans-serif;--font-mono:monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--branco);color:var(--preto);font:16px/1.55 var(--font-sans);overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:48px;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}h2{font-size:36px;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}h3{font-size:20px;line-height:1.4}
+.band{padding:48px max(5vw,16px)}.in{max-width:1120px;margin:auto}.mono{font:14px/1.4 var(--font-mono)}.sub{color:var(--grafite);max-width:62ch}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:var(--espaco-3) var(--espaco-6);border:2px solid var(--preto);border-radius:var(--raio-3);background:var(--preto);color:var(--branco);font:700 16px/1.3 var(--font-sans);cursor:pointer;text-decoration:none}
+.btn.sec{background:var(--branco);color:var(--preto)}
+.btn:disabled{background:var(--branco);color:var(--grafite);border:2px dashed var(--cinza-medio);cursor:default}
+.op{display:flex;gap:var(--espaco-3);align-items:center;width:100%;min-height:48px;padding:var(--espaco-3) var(--espaco-4);border:1px solid var(--cinza-medio);border-radius:var(--raio-3);background:var(--branco);color:var(--preto);font:400 16px/1.45 var(--font-sans);text-align:left;cursor:pointer}
+@media(hover:hover){.btn:not(:disabled):hover{background:var(--grafite)}.btn.sec:not(:disabled):hover,.op:not(:disabled):hover{background:var(--rosa)}}
+.op.certa,.op.certa:hover{background:var(--preto);color:var(--branco);border-color:var(--preto)}.op.errada{background:var(--rosa);border:2px solid var(--preto)}
+.op b{margin-left:auto;font:400 14px/1.4 var(--font-mono)}
+.campo{display:grid;gap:var(--espaco-2);font:700 16px/1.45 var(--font-sans);color:var(--preto)}
+.campo small{font-size:14px;font-weight:400;color:var(--grafite)}
+.campo input,.campo textarea{width:100%;min-height:48px;padding:var(--espaco-3) var(--espaco-4);border:1px solid var(--cinza-medio);border-radius:var(--raio-2);background:var(--branco);color:var(--preto);font:400 16px/1.5 var(--font-sans)}
+.cartao{padding:var(--espaco-6);border-radius:var(--raio-4);background:var(--branco);color:var(--preto);border:1px solid var(--cinza-medio);font:400 16px/1.55 var(--font-sans)}
+.cartao h3{margin:0 0 var(--espaco-2);font:700 20px/1.4 var(--font-sans)}.cartao p{margin:0;color:var(--grafite)}
+.frasco{display:block}.frasco .liq{fill:var(--rosa);transition:transform .6s ease-out}.frasco .tr{fill:none;stroke:var(--preto);stroke-width:10;stroke-linejoin:round}.frasco .vd{fill:var(--branco)}.frasco .tp{fill:var(--preto)}.frasco text{font:36px var(--font-mono);fill:var(--preto)}
+:is(.btn,.op,input,textarea,summary,a,video):focus-visible{outline:3px solid var(--preto);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.frasco .liq{transition:none}}
+
+@media(max-width:480px){h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--rosa)}.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.hero p{margin:16px 0 24px;font-size:20px;line-height:1.4}.acts{display:flex;flex-wrap:wrap;gap:12px}
+video{display:block;width:100%;aspect-ratio:16/9;background:var(--preto);border-radius:var(--raio-4)}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr);gap:24px}}
+</style>
+<header class="band hero"><div class="in">
+<div><h1>Quiz de perfumaria de nicho</h1><p>Assista ao vídeo, treine em quatro rodadas e responda às 15 perguntas.</p>
+<div class="acts"><a class="btn" href="#treino">Começar o treino</a><a class="btn sec" href="#avaliacao">Ir para as perguntas</a></div></div>
+<video id="video" controls playsinline preload="metadata" poster="capa.jpg" src="perfumaria-de-nicho.mp4" aria-label="Vídeo com legendas: perfumaria de nicho explicada em cerca de quatro minutos"></video>
+</div></header>
+
+<style>
+.tr{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start}
+.med{display:grid;justify-items:center;gap:12px;text-align:center}.med svg{width:180px;height:auto}
+.rods{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}.rod{min-height:44px;padding:8px 16px;border:1px solid var(--cinza-medio);border-radius:var(--raio-3);background:var(--branco);color:var(--preto);font:16px/1.3 var(--font-sans);cursor:pointer}
+.rod[aria-pressed=true]{background:var(--preto);color:var(--branco);border-color:var(--preto)}.rod:focus-visible{outline:3px solid var(--preto);outline-offset:2px}
+.jogo{min-height:430px}.jogo h3{font-size:36px;line-height:1.15;letter-spacing:-.02em;margin:12px 0 24px;max-width:22ch;text-wrap:balance}
+.ops{display:grid;gap:8px}.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.duo .op{min-height:96px;font-size:20px;font-weight:700}
+.fb{margin:16px 0;padding:16px;background:var(--rosa);border-radius:var(--raio-3)}
+@media(max-width:820px){.tr{grid-template-columns:minmax(0,1fr);gap:24px}.med{grid-template-columns:64px 1fr;text-align:left;justify-items:start;align-items:center}.med svg{width:64px}.jogo h3{font-size:20px}.jogo{min-height:0}}
+</style>
+<main>
+<section class="band" id="treino"><div class="in tr">
+<div class="med"><svg class="frasco" id="frasco" role="img" viewBox="40 0 320 550"><defs><clipPath id="cf"><rect x="52" y="170" width="296" height="370"/></clipPath></defs><rect class="vd" x="52" y="170" width="296" height="370"/><g clip-path="url(#cf)"><rect class="liq" id="liq" x="52" y="170" width="296" height="370" style="transform:translateY(370px)"/></g><rect class="tr0" x="52" y="170" width="296" height="370" fill="none" stroke="#000" stroke-width="10"/><rect x="160" y="118" width="80" height="52" fill="#fff" stroke="#000" stroke-width="10"/><rect class="tp" x="138" y="8" width="124" height="112" rx="8"/><rect x="110" y="330" width="180" height="96" rx="4" fill="#fff" stroke="#000" stroke-width="6"/><text id="rot" x="200" y="390" text-anchor="middle">0</text></svg>
+<div><p class="mono" id="pts"></p><p style="font-size:14px;color:var(--grafite)">Cada acerto enche o frasco.</p></div></div>
+<div><h2>Treino</h2><div class="rods" id="rods" role="group" aria-label="Rodadas"></div><div class="jogo" id="jogo" aria-live="polite"></div></div>
+</div></section>
+
+<style>
+.av{background:var(--preto);color:var(--branco)}.av .sub{color:var(--rosa);margin-top:12px}
+.av .folha{margin-top:24px;background:var(--branco);color:var(--preto);border-radius:var(--raio-4);padding:clamp(16px,4vw,48px)}
+fieldset{border:0;margin:0;padding:24px 0;border-top:1px solid var(--cinza-claro)}legend{padding:0;float:left;width:100%;margin-bottom:12px;font-weight:700;font-size:20px;line-height:1.4}legend+*{clear:both}
+.nq{display:block;color:var(--grafite);margin-bottom:4px}
+label.op{cursor:pointer}label.op input{width:20px;height:20px;margin:0;accent-color:#000;flex:none}label.op:has(input:checked){border:2px solid var(--preto);background:var(--rosa)}
+label.op:has(input:focus-visible){outline:3px solid var(--preto);outline-offset:2px}
+.ab textarea{display:block;width:100%;min-height:96px;padding:12px 16px;border:1px solid var(--cinza-medio);border-radius:var(--raio-2);font:16px/1.5 var(--font-sans);resize:vertical;color:var(--preto);background:var(--branco)}
+.res{margin:0 0 24px;padding:24px;background:var(--rosa);border-radius:var(--raio-4)}.placar{font:36px/1.2 var(--font-mono);margin:8px 0}
+.aviso{margin-top:12px;font-weight:700}
+.folha .op.certa,.folha .op.certa:hover{background:var(--preto);border-color:var(--preto);color:var(--branco)}.folha .op.certa input{accent-color:#fff}
+</style>
+<section class="band av" id="avaliacao"><div class="in">
+<h2>Agora é com você</h2><p class="sub">São 15 perguntas rápidas. Responda com suas palavras, como falaria com um cliente. Depois de enviar, você vê sugestões de resposta.</p>
+<form class="folha" id="prova" novalidate><div id="res" tabindex="-1"></div>
+<label class="campo" for="nome" style="padding-bottom:24px;max-width:480px">Seu nome<input id="nome" name="nome" maxlength="120" autocomplete="name"></label>
+<div id="qs"></div>
+<div class="acts" style="margin-top:24px"><button class="btn" id="enviar">Enviar respostas</button></div><p style="margin-top:12px;font-size:14px;color:var(--grafite)">Ao enviar, seu nome e suas respostas ficam guardados para quem organiza o treinamento.</p><p class="aviso" id="aviso" role="status"></p>
+</form></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MV=(q,v,f)=>({q,o:['Mito','Verdade'],c:v?1:0,f});
+const R=[
+{n:'Mito ou verdade',duo:1,qs:[
+MV('Todo perfume de nicho fixa mais.',0,'Fixação depende da fórmula, da pele, do clima e de outros fatores.'),
+MV('Uma casa de nicho pode ter distribuição mais seletiva.',1,'Algumas escolhem pontos de venda especializados. É comum, mas não é regra absoluta.'),
+MV('Nicho é uma categoria oficial, com regra única.',0,'É um termo de mercado para um posicionamento e uma filosofia de criação.'),
+MV('Marcas de designer também têm fragrâncias sofisticadas.',1,'E excelentes. A diferença entre nicho e designer é uma tendência, não uma fronteira rígida.'),
+MV('Perfume de nicho é sempre mais caro.',0,'O preço varia muito entre casas, linhas e mercados.'),
+MV('Nicho é sempre diferente e difícil de usar.',0,'Há criações discretas, versáteis, confortáveis e fáceis de gostar.'),
+MV('Preço alto, sozinho, não faz de um perfume um nicho.',1,'O preço pode refletir matérias-primas, embalagem, distribuição, prestígio e outros fatores.'),
+MV('Mais notas significam perfume melhor.',0,'A qualidade está na construção e no resultado, não na quantidade de notas divulgadas.')]},
+{n:'Que casa é esta?',qs:[
+{q:'Usa o universo do xadrez como inspiração.',o:['Byredo','Mind Games','Amouage','Nishane'],c:1,f:'O xadrez inspira a identidade e as criações da Mind Games.'},
+{q:'Casa de Omã, de composições expressivas.',o:['Amouage','Montale','Parfums de Marly','Byredo'],c:0,f:'A Amouage tem uma identidade olfativa marcante.'},
+{q:'Marca sueca, contemporânea e minimalista.',o:['Nishane','Mancera','Mind Games','Byredo'],c:3,f:'A Byredo tem uma abordagem minimalista e conceitual.'},
+{q:'Evoca a corte francesa equestre.',o:['Amouage','Nishane','Parfums de Marly','Montale'],c:2,f:'A Parfums de Marly trabalha uma estética luxuosa ligada a esse imaginário.'},
+{q:'Casa de Istambul, de narrativas e contrastes.',o:['Nishane','Byredo','Amouage','Mancera'],c:0,f:'A Nishane dialoga com referências culturais, narrativas e contrastes olfativos.'},
+{q:'Presença expressiva, com oud, baunilha e madeiras.',o:['Byredo e Nishane','Mind Games e Amouage','Montale e Mancera','Parfums de Marly e Byredo'],c:2,f:'Montale e Mancera usam esses acordes de forma recorrente.'}]},
+{n:'Ordem da venda',ord:['Descubra o gosto','Apresente a proposta','Convide a experimentar','Faça a conexão','Feche com elegância'],mix:[3,0,4,2,1]},
+{n:'Com o cliente',qs:[
+{q:'“Se eu levar este, ninguém mais vai usar, né?”',o:['Isso, ele é exclusivo.','Ele é menos comum no mercado, mas não posso prometer que seja único.','Perfume de nicho nunca se repete.'],c:1,f:'Não prometa exclusividade absoluta: ser menos comum não significa ser único.'},
+{q:'“Quero algo diferente, mas não muito forte.” O que vem primeiro?',o:['Recitar todas as notas de uma novidade.','Mostrar a opção mais cara.','Perguntar sobre o gosto e a ocasião.'],c:2,f:'Investigue antes. Depois sugira algo compatível, sem impor intensidade.'},
+{q:'O cliente gostou de duas fragrâncias. Como ajudar?',o:['“Qual delas mais conversa com a imagem que você quer transmitir?”','“Leve a mais cara, não tem erro.”','“Leve a que fixa mais.”'],c:0,f:'A pergunta devolve a escolha ao cliente e fecha com elegância.'}]}];
+const Q=[
+{t:'O que define um perfume de nicho?',o:['Ser sempre importado.','Uma proposta de criação autoral e identidade própria.','Apenas o preço elevado.','Ter fixação acima de 12 horas.'],c:1},
+{t:'A palavra “nicho” é:',o:['Um termo de mercado ligado ao posicionamento e à filosofia de criação.','Uma categoria legal com regras universais.','Sinônimo de perfume masculino.','Uma garantia de exclusividade.'],c:0},
+{t:'Qual afirmação é correta?',o:['Todo perfume de nicho fixa mais.','Todo perfume de nicho é mais caro.','Perfumes de designer não podem ser sofisticados.','Ser nicho não garante automaticamente desempenho superior.'],c:3},
+{t:'O que costuma caracterizar a liberdade criativa de uma casa de nicho?',o:['Seguir obrigatoriamente todas as tendências.','Usar somente ingredientes raros.','Explorar ideias e combinações menos convencionais.','Criar apenas perfumes intensos.'],c:2},
+{t:'Distribuição seletiva significa:',o:['Que o perfume nunca será vendido online.','Que a marca pode escolher pontos de venda mais restritos.','Que o produto é exclusivo de uma pessoa.','Que a fragrância não pode ser testada.'],c:1},
+{t:'O preço elevado, sozinho, comprova que um perfume é de nicho?',o:['Não. O preço pode ter várias causas e não define sozinho a categoria.','Sim.'],c:0},
+{t:'Cite duas diferenças frequentes entre perfumaria de nicho e perfumaria de designer.',r:'Nicho costuma priorizar identidade autoral e liberdade criativa. Designer costuma partir de uma marca de moda ou beleza, ou de um posicionamento de mercado mais amplo. São tendências, não regras absolutas.'},
+{t:'Por que não devemos prometer que todo perfume de nicho tem alta fixação?',r:'Porque a fixação varia conforme fórmula, pele, clima e aplicação. Nicho não é garantia de desempenho.'},
+{t:'Um cliente diz: “Quero um perfume diferente, mas não muito forte.” Como você conduziria a conversa? Escreva uma pergunta que faria e como apresentaria uma opção.',r:'Resposta aberta. Deve investigar preferências e ocasião e, depois, sugerir uma opção compatível sem impor intensidade.'},
+{t:'Como você explicaria a um cliente, em linguagem simples, o que é perfumaria de nicho?',r:'Deve explicar que é uma perfumaria com foco em visão criativa, identidade e proposta própria.'},
+{t:'O que é mais importante ao apresentar uma fragrância?',o:['Recitar todas as notas, sempre.','Falar somente do preço.','Dizer que é exclusivo.','Conectar a proposta ao gosto e à intenção do cliente, usando as notas quando ajudarem.'],c:3},
+{t:'Cite uma casa de nicho estudada na loja e uma característica de sua identidade.',r:'Resposta aberta. Avalie se a característica citada é coerente com a casa. As casas estudadas estão na rodada “Que casa é esta?”.'},
+{t:'Complete: “Não existe perfume melhor para todo mundo; existe a fragrância que…”',r:'Resposta pessoal coerente: faz sentido para o gosto, a ocasião, a personalidade ou a intenção do cliente.'},
+{t:'Um cliente pergunta se nicho é sinônimo de luxo. Qual seria uma resposta equilibrada?',r:'Muitas casas de nicho ocupam o segmento de luxo, mas nicho descreve sobretudo uma proposta criativa e um posicionamento. Não é sinônimo automático de preço alto.'},
+{t:'O cliente gostou de duas fragrâncias. Que pergunta elegante você faria para ajudá-lo a decidir?',r:'Resposta aberta. Exemplo: “Qual das duas representa melhor a sensação que você quer levar com você?”'}];
+const novo=()=>({r:0,t:R.map(()=>({i:0,a:[],e:[]})),nome:'',v:Q.map(()=>''),g:Q.map(()=>null),ok:false});
+const KEY='nicho-v1';let S=novo();
+const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const tam=r=>r.ord?r.ord.length:r.qs.length,TOT=R.reduce((a,r)=>a+tam(r),0);
+const pr=k=>{const r=R[k],s=S.t[k];return r.ord?s.a.filter(j=>!s.e.includes(j)).length:s.a.filter((x,i)=>x===r.qs[i].c).length};
+const feito=k=>S.t[k].i>=tam(R[k]);
+function medidor(){const p=R.reduce((a,_,k)=>a+pr(k),0);$('liq').style.transform=`translateY(${370*(1-p/TOT)}px)`;$('rot').textContent=p;$('pts').textContent=`${p} de ${TOT} acertos`;$('frasco').setAttribute('aria-label',`Frasco com ${p} de ${TOT} acertos`);
+ $('rods').innerHTML=R.map((r,k)=>`<button type="button" class="rod" id="rod${k}" data-k="${k}" aria-pressed="${k===S.r}">${r.n}${feito(k)?` · ${pr(k)}/${tam(r)}`:''}</button>`).join('')}
+function jogo(){medidor();const k=S.r,r=R[k],s=S.t[k],J=$('jogo');
+ if(feito(k)){const f=R.findIndex((_,j)=>!feito(j));
+  J.innerHTML=`<p class="mono">${r.n}</p><h3>${pr(k)} de ${tam(r)} acertos</h3>${r.ord?`<ol style="margin:0 0 24px;padding-left:24px">${r.ord.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}<div class="acts">${f>=0?`<button class="btn" data-ir="${f}">Próxima rodada: ${R[f].n}</button>`:'<a class="btn" href="#avaliacao">Ir para as perguntas</a>'}<button class="btn sec" data-re>Refazer esta rodada</button></div>`;return}
+ if(r.ord){J.innerHTML=`<p class="mono">Passo ${s.i+1} de 5</p><h3>Toque nos passos da venda, na ordem certa</h3><div class="ops">${r.mix.map(j=>`<button class="op ${s.a.includes(j)?'certa':''}" data-o="${j}" ${s.a.includes(j)?'disabled':''}>${r.ord[j]}${s.a.includes(j)?`<b>Passo ${j+1}</b>`:''}</button>`).join('')}</div>${s.m?`<p class="fb">${s.m}</p>`:''}`;return}
+ const q=r.qs[s.i],a=s.a[s.i],rs=a!==undefined;
+ J.innerHTML=`<p class="mono">${s.i+1} de ${r.qs.length}</p><h3>${q.q}</h3><div class="ops ${r.duo?'duo':''}">${q.o.map((o,i)=>`<button class="op ${rs?(i===q.c?'certa':i===a?'errada':''):''}" data-a="${i}" ${rs?'disabled':''}>${o}${rs&&i===q.c?'<b>Certo</b>':rs&&i===a?'<b>Sua resposta</b>':''}</button>`).join('')}</div>${rs?`<p class="fb"><strong>${a===q.c?'Isso mesmo.':'Não é bem assim.'}</strong> ${q.f}</p><button class="btn" id="prox" data-p>${s.i+1<r.qs.length?'Próxima':'Ver resultado da rodada'}</button>`:''}`}
+$('rods').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){S.r=+b.dataset.k;salva();jogo();$('rod'+S.r).focus()}});
+$('jogo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,s=S.t[S.r];
+ if('a' in d){s.a[s.i]=+d.a;jogo();$('prox').focus({preventScroll:true})}
+ else if('p' in d){s.i++;jogo();$('jogo').querySelector('button,a').focus({preventScroll:true})}
+ else if('o' in d){const j=+d.o;if(j===s.i){s.a.push(j);s.i++;s.m=''}else{if(!s.e.includes(s.i))s.e.push(s.i);s.m='Ainda não. '+['Antes de tudo, entenda de que o cliente gosta.','Conte o que a fragrância quer transmitir.','É hora da fita olfativa e, com interesse, da pele.','Relacione a fragrância ao que o cliente contou.','Só falta fechar.'][s.i]}jogo()}
+ else if('ir' in d){S.r=+d.ir;jogo()}else if('re' in d){S.t[S.r]={i:0,a:[],e:[]};jogo()}salva()});
+function prova(){$('nome').value=S.nome;$('nome').readOnly=S.ok;
+ $('qs').innerHTML=Q.map((q,i)=>{const v=S.v[i];return `<fieldset id="f${i}"><legend><span class="nq mono">Pergunta ${i+1}</span>${q.t}</legend>${q.o?`<div class="ops">${q.o.map((o,j)=>{const m=S.ok&&j===q.c,x=S.ok&&v===j&&!m;return `<label class="op ${m?'certa':x?'errada':''}"><input type="radio" id="q${i}-${j}" name="q${i}" value="${j}" ${v===j?'checked':''} ${S.ok?'disabled':''}><span>${o}</span>${m?`<b>${v===j?'Você acertou':'Resposta certa'}</b>`:x?'<b>Sua resposta</b>':''}</label>`}).join('')}</div>`
+ :`<div class="ab"><textarea id="q${i}" name="q${i}" rows="3" maxlength="1500" aria-label="Resposta da pergunta ${i+1}" ${S.ok?'readonly':''}>${esc(v)}</textarea>${S.ok?`<p class="fb" style="margin-bottom:0"><strong>Uma boa resposta.</strong> ${q.r}</p>`:''}</div>`}</fieldset>`}).join('');
+ $('enviar').textContent=S.ok?'Responder de novo':'Enviar respostas';placar()}
+const FORA=!window.claude,API='https://rgkjgwmhkarxdkgurpfp.supabase.co/rest/v1/respostas',CHAVE='sb_publishable_E12ZP23_eOHKcH0MZReU7A_2engKit6';
+const certas=()=>Q.reduce((a,q,i)=>a+(q.o&&S.v[i]===q.c?1:0),0),OBJ=Q.filter(q=>q.o).length;
+const novoId=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+async function envia(){if(!FORA)return;S.env='indo';salva();placar();
+ const id=S.id;let ok=false;try{const x=await fetch(API,{method:'POST',headers:{apikey:CHAVE,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id,quiz:'Perfumaria de nicho',nome:S.nome.trim(),acertos:certas(),respostas:Q.map((q,i)=>({pergunta:q.t,resposta:q.o?(S.v[i]===''?'':q.o[S.v[i]]):S.v[i],certa:q.o?S.v[i]===q.c:null}))})});ok=x.ok||x.status===409}catch(e){}
+ if(S.id!==id)return;S.env=ok?'ok':'erro';salva();placar()}
+function placar(){if(!S.ok){$('res').innerHTML='';return}const n=esc(S.nome.trim().split(' ')[0]),e=S.env;
+ const h=!FORA?`Pronto, ${n}!`:e==='ok'?`Respostas enviadas. Obrigado, ${n}!`:e==='indo'?'Enviando suas respostas…':'Suas respostas ainda não foram enviadas';
+ const p=!FORA?'Copie suas respostas e mande para quem organiza o treinamento.':e==='erro'?'Confira a internet e tente de novo. Nada se perdeu: suas respostas continuam aqui.':'';
+ $('res').innerHTML=`<div class="res"><h3>${h}</h3>${p?`<p>${p}</p>`:''}<p>Você acertou ${certas()} das ${OBJ} de múltipla escolha. Nas abertas, compare o que escreveu com a sugestão.</p><div class="acts" style="margin-top:16px">${FORA&&e==='erro'?'<button type="button" class="btn" id="reenviar">Tentar de novo</button>':''}<button type="button" class="btn sec" id="copiar">Copiar minhas respostas</button></div></div>`}
+$('prova').addEventListener('input',e=>{const m=/^q(\d+)/.exec(e.target.id);if(e.target.id==='nome')S.nome=e.target.value;else if(m)S.v[+m[1]]=e.target.type==='radio'?+e.target.value:e.target.value;$('aviso').textContent='';conf=0;salva()});
+let conf=0;
+$('prova').addEventListener('submit',e=>{e.preventDefault();
+ if(S.ok){const n=S.nome;S={...S,v:Q.map(()=>''),g:Q.map(()=>null),ok:false,nome:n,env:'',id:''};salva();prova();$('avaliacao').scrollIntoView();return}
+ if(!S.nome.trim()){$('aviso').textContent='Escreva seu nome para enviar.';$('nome').focus();return}
+ const vz=Q.map((q,i)=>S.v[i]===''||(q.r&&!S.v[i].trim())?i+1:0).filter(Boolean);
+ if(vz.length&&!conf){conf=1;$('aviso').textContent=`Sem resposta: ${vz.join(', ')}. Complete ou toque de novo em “Enviar respostas” para enviar assim.`;return}
+ conf=0;$('aviso').textContent='';S.ok=true;S.id=novoId();salva();prova();envia();$('avaliacao').scrollIntoView();$('res').focus({preventScroll:true})});
+$('prova').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='reenviar')envia();
+ if(b.id==='copiar'){const tx=`Perfumaria de nicho\nNome: ${S.nome}\nMúltipla escolha: ${certas()} de ${OBJ}\n\n`+Q.map((q,i)=>`${i+1}. ${q.t}\n${q.o?(S.v[i]===''?'(sem resposta)':q.o[S.v[i]]+(S.v[i]===q.c?' [certa]':' [errada]')):S.v[i]||'(sem resposta)'}`).join('\n\n');
+  navigator.clipboard.writeText(tx).then(()=>{b.textContent='Respostas copiadas'},()=>{b.textContent='Não foi possível copiar'})}});
+const start=d=>{let v=d&&d.v?d:null;if(!v)try{v=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(v&&v.t&&v.v&&v.v.length===Q.length)S=v;if(S.ok&&!S.id)S={...S,ok:false};if(S.env==='indo')S.env='erro';jogo();prova()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>
