@@ -117,7 +117,7 @@ const Q=[
 {t:'Qual perfume homenageia o aniversário de casamento da rainha Elizabeth II e do príncipe Philip?',o:['Heroine','Valiant','Blue Sapphire','Ardent'],c:2},
 {t:'Qual fragrância tem cereja, amêndoa e conhaque na abertura?',o:['Bodacious','Dragon','Ardent','Hanuman'],c:0},
 {t:'Qual perfume representa o Ano do Cavalo?',o:['Hanuman','Dragon','Energizer','Valiant'],c:3},
-{t:'Um nome aparece cortado no sistema, como “Blue Sai…”. O que você faz antes de contar a história do perfume?',o:['Escolhe o nome mais provável.','Confere o nome completo no frasco.','Conta a história de outro perfume da linha.','Diz ao cliente que o perfume não tem história.'],c:1},
+{t:'O que o escudo metálico dos frascos representa?',o:['A concentração do perfume.','Proteção, herança e força, com motivos de inspiração celta.','O brasão da família real britânica.','Um prêmio recebido pela marca.'],c:1},
 {t:'Energizer ou Bodacious: qual tem o perfil mais cítrico e verde? Explique a diferença para um cliente.',r:'Energizer é o mais cítrico e verde, com grapefruit, manjericão e vetiver. Bodacious vai para o lado doce e licoroso, com cereja, amêndoa e conhaque.'},
 {t:'O que significam saída, coração e fundo na evolução de um perfume?',r:'Saída é a primeira impressão. Coração é o tema que se revela depois. Fundo são as notas que ficam por mais tempo na pele.'},
 {t:'Por que é importante testar a fragrância na pele?',r:'Porque a percepção e a evolução variam de pessoa para pessoa, conforme a pele, o clima, a quantidade aplicada e a sensibilidade.'},
@@ -127,7 +127,7 @@ const Q=[
 {t:'O cliente pergunta: “Então é o perfume que a rainha usava?” O que você responde?',r:'Deve explicar com gentileza que não é uma reconstrução histórica. A rainha é uma inspiração simbólica de coragem e nobreza, e os perfumes são criações da marca.'},
 {t:'Conte a identidade da Boadicea em até 30 segundos, com as suas palavras.',r:'A resposta é livre, desde que fale da inspiração histórica na rainha, da identidade britânica e da personalidade das fragrâncias.'}];
 const novo=()=>({r:0,t:R.map(()=>({i:0,a:[],e:[]})),nome:'',v:Q.map(()=>''),g:Q.map(()=>null),ok:false});
-const KEY='boadicea-v1';let S=novo();
+const KEY='boadicea-v2';let S=novo();
 const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const tam=r=>r.ord?r.ord.length:r.qs.length,TOT=R.reduce((a,r)=>a+tam(r),0);
 const pr=k=>{const r=R[k],s=S.t[k];return r.ord?s.a.filter(j=>!s.e.includes(j)).length:s.a.filter((x,i)=>x===r.qs[i].c).length};
