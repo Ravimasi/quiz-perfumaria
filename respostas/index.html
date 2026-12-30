@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Respostas dos quizzes</title>
+<style>
+:root{color-scheme:light;--branco:#fff;--rosa:#fee;--preto:#000;--grafite:#444;--cinza-medio:#777;--cinza-claro:#999;--espaco-1:4px;--espaco-2:8px;--espaco-3:12px;--espaco-4:16px;--espaco-6:24px;--raio-1:2px;--raio-2:4px;--raio-3:8px;--raio-4:16px;--font-sans:sans-serif;--font-mono:monospace}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--branco);color:var(--preto);font:16px/1.55 var(--font-sans);overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:48px;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}h2{font-size:36px;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}h3{font-size:20px;line-height:1.4}
+.band{padding:48px max(5vw,16px)}.in{max-width:1120px;margin:auto}.mono{font:14px/1.4 var(--font-mono)}.sub{color:var(--grafite);max-width:62ch}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:var(--espaco-3) var(--espaco-6);border:2px solid var(--preto);border-radius:var(--raio-3);background:var(--preto);color:var(--branco);font:700 16px/1.3 var(--font-sans);cursor:pointer;text-decoration:none}
+.btn.sec{background:var(--branco);color:var(--preto)}
+.btn:disabled{background:var(--branco);color:var(--grafite);border:2px dashed var(--cinza-medio);cursor:default}
+.op{display:flex;gap:var(--espaco-3);align-items:center;width:100%;min-height:48px;padding:var(--espaco-3) var(--espaco-4);border:1px solid var(--cinza-medio);border-radius:var(--raio-3);background:var(--branco);color:var(--preto);font:400 16px/1.45 var(--font-sans);text-align:left;cursor:pointer}
+@media(hover:hover){.btn:not(:disabled):hover{background:var(--grafite)}.btn.sec:not(:disabled):hover,.op:not(:disabled):hover{background:var(--rosa)}}
+.op.certa,.op.certa:hover{background:var(--preto);color:var(--branco);border-color:var(--preto)}.op.errada{background:var(--rosa);border:2px solid var(--preto)}
+.op b{margin-left:auto;font:400 14px/1.4 var(--font-mono)}
+.campo{display:grid;gap:var(--espaco-2);font:700 16px/1.45 var(--font-sans);color:var(--preto)}
+.campo small{font-size:14px;font-weight:400;color:var(--grafite)}
+.campo input,.campo textarea{width:100%;min-height:48px;padding:var(--espaco-3) var(--espaco-4);border:1px solid var(--cinza-medio);border-radius:var(--raio-2);background:var(--branco);color:var(--preto);font:400 16px/1.5 var(--font-sans)}
+.cartao{padding:var(--espaco-6);border-radius:var(--raio-4);background:var(--branco);color:var(--preto);border:1px solid var(--cinza-medio);font:400 16px/1.55 var(--font-sans)}
+.cartao h3{margin:0 0 var(--espaco-2);font:700 20px/1.4 var(--font-sans)}.cartao p{margin:0;color:var(--grafite)}
+.frasco{display:block}.frasco .liq{fill:var(--rosa);transition:transform .6s ease-out}.frasco .tr{fill:none;stroke:var(--preto);stroke-width:10;stroke-linejoin:round}.frasco .vd{fill:var(--branco)}.frasco .tp{fill:var(--preto)}.frasco text{font:36px var(--font-mono);fill:var(--preto)}
+:is(.btn,.op,input,textarea,summary,a,video):focus-visible{outline:3px solid var(--preto);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.frasco .liq{transition:none}}
+
+@media(max-width:480px){h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+body{background:var(--rosa);min-height:100vh}.topo{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}.acts{display:flex;flex-wrap:wrap;gap:12px}
+#entrar{display:grid;gap:16px;max-width:440px;margin-top:24px}.aviso{font-weight:700}.aviso:empty{display:none}
+.filtros{display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:16px;margin:24px 0 16px}
+.campo select{width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--cinza-medio);border-radius:4px;background:#fff;color:#000;font:400 16px/1.5 var(--font-sans)}select:focus-visible{outline:3px solid #000;outline-offset:2px}
+#lista{display:grid;gap:12px;margin-top:16px}details{background:#fff;border:1px solid var(--cinza-medio);border-radius:16px;overflow:hidden}
+summary{cursor:pointer;padding:16px 24px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) auto auto;gap:4px 24px;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}
+summary strong{font-size:20px;line-height:1.3;overflow-wrap:anywhere}summary .ver::after{content:"Ver respostas";text-decoration:underline}details[open] summary .ver::after{content:"Fechar"}details[open] summary{border-bottom:1px solid var(--cinza-claro)}
+ol{margin:0;padding:0 24px;list-style:none}li{padding:16px 0;border-top:1px solid var(--cinza-claro)}li:first-child{border:0}li h3{font-size:16px;margin:4px 0 8px}
+.r{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 16px;border-radius:8px;border:1px solid var(--cinza-medio)}.r.nao{background:var(--rosa);border:2px solid #000}.r.sim{background:#000;color:#fff;border-color:#000}
+.t{display:flex;justify-content:space-between;gap:12px;color:var(--grafite)}
+@media(max-width:640px){.filtros{grid-template-columns:minmax(0,1fr)}summary{grid-template-columns:minmax(0,1fr);padding:16px}ol{padding:0 16px}}
+</style></head><body><main class="band"><div class="in">
+<div class="topo"><h1>Respostas dos quizzes</h1><div class="acts" id="acoes" hidden><button class="btn sec" id="atualizar">Atualizar</button><button class="btn sec" id="sair">Sair</button></div></div>
+<form id="entrar" class="cartao" hidden><p>Entre para ver as respostas enviadas.</p>
+<label class="campo">E-mail<input id="email" name="email" type="email" autocomplete="username" required></label>
+<label class="campo">Senha<input id="senha" name="senha" type="password" autocomplete="current-password" required></label>
+<button class="btn" id="ok">Entrar</button></form>
+<p class="aviso" id="aviso" role="status" style="margin-top:16px"></p>
+<section id="painel" hidden><div class="filtros"><label class="campo">Quiz<select id="fq"></select></label><label class="campo">Nome<input id="fn" type="search" autocomplete="off"></label></div>
+<p class="mono" id="conta" aria-live="polite"></p><div id="lista"></div></section>
+</div></main>
+<script>
+{const $=i=>document.getElementById(i),U='https://rgkjgwmhkarxdkgurpfp.supabase.co',K='sb_publishable_E12ZP23_eOHKcH0MZReU7A_2engKit6',G='respostas-login';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let A=null,L=[];
+const guarda=x=>{A=x;try{x?localStorage.setItem(G,JSON.stringify(x)):localStorage.removeItem(G)}catch(e){}};
+async function auth(tipo,corpo){const r=await fetch(`${U}/auth/v1/token?grant_type=${tipo}`,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(corpo)});
+ if(!r.ok){const e=new Error();e.http=r.status;throw e}const d=await r.json();guarda({t:d.access_token,r:d.refresh_token,ate:Date.now()+(d.expires_in-60)*1000})}
+async function le(q){if(Date.now()>A.ate)await auth('refresh_token',{refresh_token:A.r});
+ const r=await fetch(`${U}/rest/v1/${q}`,{headers:{apikey:K,Authorization:'Bearer '+A.t}});if(!r.ok){const e=new Error();e.http=r.status;throw e}return r.json()}
+function tela(dentro){$('entrar').hidden=dentro;$('painel').hidden=!dentro;$('acoes').hidden=!dentro}
+function sai(m=''){guarda(null);L=[];$('lista').innerHTML='';tela(false);$('acoes').hidden=true;$('aviso').textContent=m}
+async function carrega(){$('aviso').textContent='Carregando respostas…';
+ try{const p=await le('leitores?select=user_id');if(!p.length)return sai('Este login ainda não tem permissão para ver as respostas.');
+  L=(await le('respostas?select=id,enviado_em,quiz,nome,acertos,respostas&order=enviado_em.desc')).filter(x=>x.id!=='00000000-0000-4000-8000-000000000001');
+  const v=$('fq').value,qs=[...new Set(L.map(x=>x.quiz))].sort();$('fq').innerHTML='<option value="">Todos</option>'+qs.map(q=>`<option>${esc(q)}</option>`).join('');$('fq').value=qs.includes(v)?v:'';
+  $('aviso').textContent='';tela(true);mostra()}
+ catch(e){if([400,401,403].includes(e.http))return sai('Sua entrada expirou. Entre de novo.');$('acoes').hidden=false;$('aviso').textContent='Não foi possível carregar. Confira a internet e toque em Atualizar.'}}
+const simples=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function mostra(){const q=$('fq').value,n=simples($('fn').value.trim()),V=L.filter(x=>(!q||x.quiz===q)&&simples(x.nome).includes(n));
+ $('conta').textContent=V.length===1?'1 envio':V.length+' envios';
+ $('lista').innerHTML=V.length?V.map(x=>{const o=x.respostas.filter(r=>r.certa!==null).length,d=new Date(x.enviado_em).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  return `<details><summary><strong>${esc(x.nome)}</strong><span>${esc(x.quiz)}<br><span class="mono">${d}</span></span><span class="mono">${esc(x.acertos)} de ${o} na múltipla escolha</span><span class="ver"></span></summary><ol>${x.respostas.map((r,i)=>{const vz=!String(r.resposta??'').trim();
+   return `<li><div class="t mono"><span>Pergunta ${i+1}</span><span>${r.certa===true?'Certa':r.certa===false?(vz?'Sem resposta':'Errada'):'Aberta'}</span></div><h3>${esc(r.pergunta)}</h3><div class="r ${r.certa===true?'sim':r.certa===false&&!vz?'nao':''}">${vz?'(sem resposta)':esc(r.resposta)}</div></li>`}).join('')}</ol></details>`}).join(''):`<div class="cartao"><p>${L.length?'Nenhum envio com esse filtro.':'Ninguém enviou respostas ainda.'}</p></div>`}
+$('entrar').addEventListener('submit',async e=>{e.preventDefault();$('ok').disabled=true;$('aviso').textContent='';
+ try{await auth('password',{email:$('email').value.trim(),password:$('senha').value});$('senha').value='';await carrega()}
+ catch(x){$('aviso').textContent=x.http===429?'Muitas tentativas. Espere alguns minutos.':x.http===400?'E-mail ou senha incorretos.':'Não foi possível entrar. Confira a internet e tente de novo.'}$('ok').disabled=false});
+$('atualizar').addEventListener('click',carrega);
+$('sair').addEventListener('click',()=>{const t=A&&A.t;sai();if(t)fetch(`${U}/auth/v1/logout?scope=local`,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+t}}).catch(()=>{})});
+$('fq').addEventListener('change',mostra);$('fn').addEventListener('input',mostra);
+try{A=JSON.parse(localStorage.getItem(G))}catch(e){}
+A&&A.r?carrega():tela(false)}
+</script></body></html>
